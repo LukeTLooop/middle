@@ -1,6 +1,9 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+# Environment variables
+.env
+.env.*
+!.env.example
 
-# dependencies
+# Dependencies
 node_modules/
 
 # Expo
@@ -8,6 +11,9 @@ node_modules/
 dist/
 web-build/
 expo-env.d.ts
+
+# Testing
+coverage/
 
 # Native
 .kotlin/
