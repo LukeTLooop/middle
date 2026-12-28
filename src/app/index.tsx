@@ -9,8 +9,13 @@ import { Screen } from "@/components/ui/Screen";
 import { useTheme } from "@/theme/useTheme";
 import { formatUsd } from "@/utils/formatUsd";
 
+import { calculateAvailable } from "@/features/finance/calculateAvailable";
+import { demo } from "@/features/finance/demo";
+
 export default function Overview() {
   const { spacing } = useTheme();
+
+  const summary = calculateAvailable(demo);
 
   return (
     <Screen>
@@ -31,8 +36,14 @@ export default function Overview() {
           <AppText color="textSecondary">Available to spend - Demo</AppText>
 
           <AppText variant="display" style={{ fontVariant: ["tabular-nums"] }}>
-            {formatUsd(162480)}
+            {formatUsd(summary.available)}
           </AppText>
+
+          <AppText>Posted balance: {formatUsd(summary.balance)}</AppText>
+
+          <AppText>Less pending debits: {formatUsd(summary.pending)}</AppText>
+
+          <AppText>Less remaining reserves: {formatUsd(summary.reserved)}</AppText>
         </Card>
 
         <Button label="View activity" onPress={() => router.navigate("/activity")} />
