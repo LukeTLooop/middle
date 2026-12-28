@@ -1,4 +1,5 @@
-import { StyleSheet, View } from "react-native";
+import { StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useTheme } from "@/theme/useTheme";
 
@@ -12,7 +13,8 @@ export function Screen({ padded = true, style, ...props }: ScreenProps) {
   const theme = useTheme();
 
   return (
-    <View
+    <SafeAreaView
+      edges={["top", "left", "right"]}
       {...props}
       style={[
         styles.container,
