@@ -1,6 +1,7 @@
 import type { Snapshot } from "./models";
 import { cents, type Cents } from "./money";
 
+// O(R + T)
 export function calculateAvailable(snapshot: Snapshot) {
   const balance = cents(snapshot.account.postedBalance);
 
