@@ -5,10 +5,15 @@ import { SymbolView } from "expo-symbols";
 import { ThemeProvider } from "@/theme/ThemeProvider";
 import { useTheme } from "@/theme/useTheme";
 
+import { FinanceProvider } from "@/features/finance/FinanceProvider";
+
 export default function RootLayout() {
   return (
     <ThemeProvider>
-      <MainTabs />
+      <FinanceProvider>
+        <MainTabs />
+      </FinanceProvider>
+
       <StatusBar style="auto" />
     </ThemeProvider>
   );
@@ -51,6 +56,17 @@ function MainTabs() {
           title: "Activity",
           tabBarIcon: ({ color, size }) => (
             <SymbolView name="list.bullet" tintColor={color} size={size} />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="planning"
+        options={{
+          title: "Planning",
+
+          tabBarIcon: ({ color, size }) => (
+            <SymbolView name="calendar" tintColor={color} size={size} />
           ),
         }}
       />

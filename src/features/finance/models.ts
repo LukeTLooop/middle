@@ -4,7 +4,7 @@ export interface Reserve {
   id: string;
   label: string;
 
-  kind: "bill" | "subscription" | "savings";
+  kind: "bill" | "subscription" | "savings" | "purchase";
 
   amount: Cents;
 
