@@ -10,12 +10,13 @@ import { useTheme } from "@/theme/useTheme";
 import { formatUsd } from "@/utils/formatUsd";
 
 import { calculateAvailable } from "@/features/finance/calculateAvailable";
-import { demo } from "@/features/finance/demo";
+import { useFinance } from "@/features/finance/FinanceProvider";
 
 export default function Overview() {
   const { spacing } = useTheme();
+  const { snapshot } = useFinance();
 
-  const summary = calculateAvailable(demo);
+  const summary = calculateAvailable(snapshot);
 
   return (
     <Screen>

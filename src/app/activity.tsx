@@ -1,15 +1,18 @@
-import { ActivityIndicator, ScrollView } from "react-native";
+import { ScrollView } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
+import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Screen } from "@/components/ui/Screen";
 
+import { useFinance } from "@/features/finance/FinanceProvider";
 import { useTheme } from "@/theme/useTheme";
 
-export default function Activity() {
-  const { colors, spacing } = useTheme();
+import { formatUsd } from "@/utils/formatUsd";
 
-  const loading = false;
+export default function Activity() {
+  const { spacing } = useTheme();
+  const { snapshot, dispatch } = useFinance();
 
   return (
     <Screen>
@@ -23,16 +26,29 @@ export default function Activity() {
           Activity
         </AppText>
 
-        <Card>
-          {loading ? (
-            <ActivityIndicator
-              color={colors.accentText}
-              accessibilityLabel="Loading transactions"
-            />
-          ) : (
-            <AppText color="textSecondary">No transactions yet.</AppText>
-          )}
-        </Card>
+        {snapshot.transactions.length === 0 && <AppText>No transactions yet.</AppText>}
+
+        {snapshot.transactions.map((tx) => (
+          <Card key={tx.id}>
+            <AppText>
+              {tx.label} · {formatUsd(tx.amount)}
+            </AppText>
+
+            <AppText color="textSecondary">{tx.status}</AppText>
+
+            {tx.status === "pending" && (
+              <Button
+                label="Simulate posting"
+                onPress={() =>
+                  dispatch({
+                    type: "post",
+                    id: tx.id,
+                  })
+                }
+              />
+            )}
+          </Card>
+        ))}
       </ScrollView>
     </Screen>
   );
